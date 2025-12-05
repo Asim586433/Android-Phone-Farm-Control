@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Android Phone Farm Management & Automation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f4f6fb;
+      color: #1e293b;
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+    }
+
+    .logo-title {
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .user-info {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5f5;
+      background: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .nav-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    main {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      min-height: 400px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .muted {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-title {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+
+    .card-value {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .status-online {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-offline {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .status-error {
+      background: #fef9c3;
+      color: #92400e;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #64748b;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+      border-color: #d1d5db;
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #2563eb;
+      border-color: transparent;
+    }
+
+    .btn:hover {
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+      opacity: 0.95;
+    }
+
+    form {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.45);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .filter {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .filter select {
+      max-width: 160px;
+    }
+
+    .logs {
+      max-height: 260px;
+      overflow-y: auto;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      padding: 8px;
+      background: #f9fafb;
+      font-size: 12px;
+    }
+
+    .log-entry {
+      padding: 4px 6px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .log-entry.info {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .log-entry.warning {
+      background: #fef9c3;
+      color: #92400e;
+    }
+
+    .log-entry.error {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      margin-left: 4px;
+    }
+
+    .device-image {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+      object-fit: cover;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #111827;
+      color: #f9fafb;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.4);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-right: 4px;
+      margin-bottom: 4px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      font-size: 11px;
+    }
+
+    .tag.online {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .tag.offline {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .tag.running {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .tag.idle {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .tag.error {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    footer {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #94a3b8;
+      text-align: right;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      nav {
+        justify-content: flex-start;
+      }
+
+      main {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">
+      <!-- Simple placeholder logo image -->
+      <img src="https://i.ibb.co/ds0YNjZ9/Android-Phone-Farm-Management-Automation.png" alt="Phone Farm Logo" />
+      <div>
+        <div class="logo-title">Android Phone Farm Control</div>
+        <div class="muted" style="margin:0;">Manage devices, proxies, automation, and accounts.</div>
+      </div>
+    </div>
+    <div class="user-info">
+      Logged in as: Admin<br />
+      Role: Phone Farm Manager
+    </div>
+  </header>
+
+  <nav>
+    <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+    <button class="nav-btn" data-section="devices">Devices</button>
+    <button class="nav-btn" data-section="proxies">Proxies</button>
+    <button class="nav-btn" data-section="automation">Automation</button>
+    <button class="nav-btn" data-section="accounts">Accounts</button>
+    <button class="nav-btn" data-section="logs">Logs</button>
+    <button class="nav-btn" data-section="settings">Settings</button>
+  </nav>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section active">
+      <h2>Overview</h2>
+      <p class="muted">
+        Quick snapshot of your Android phone farm health. This reflects live data from the
+        in-browser model for devices, proxies, automation, and accounts.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">Total Devices</div>
+          <div class="card-value" id="metric-total-devices">0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Online</div>
+          <div class="card-value" id="metric-online-devices">0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Running Automation</div>
+          <div class="card-value" id="metric-running-automation">0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Errors</div>
+          <div class="card-value" id="metric-error-devices">0</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">Proxies in Use</div>
+          <div class="card-value" id="metric-proxies">0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Onimator Flows</div>
+          <div class="card-value" id="metric-flows">0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Active Accounts</div>
+          <div class="card-value" id="metric-accounts">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVICES -->
+    <section id="devices" class="section">
+      <div class="flex-between">
+        <div>
+          <h2>Devices</h2>
+          <p class="muted">Manage your Android devices. Start or stop automation and assign proxies.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-add-device-open">+ Add Device</button>
+      </div>
+
+      <div class="flex-between">
+        <div class="filter">
+          <span>Filter by status:</span>
+          <select id="filter-device-status">
+            <option value="all">All</option>
+            <option value="online">Online</option>
+            <option value="offline">Offline</option>
+            <option value="error">Error</option>
+          </select>
+        </div>
+        <div class="filter">
+          <span>Search:</span>
+          <input type="text" id="search-device" placeholder="Name or ID" />
+        </div>
+      </div>
+
+      <table>
+        <thead>
+        <tr>
+          <th>Device</th>
+          <th>Status</th>
+          <th>Proxy</th>
+          <th>Automation</th>
+          <th>Accounts</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="device-table-body">
+        <!-- Filled by JS -->
+        </tbody>
+      </table>
+
+      <div class="card" id="device-form-card" style="display:none;">
+        <h3 style="font-size:15px;margin-bottom:6px;">Add / Edit Device</h3>
+        <p class="muted" style="margin-bottom:10px;">Configure device details and link a proxy.</p>
+        <form id="device-form">
+          <input type="hidden" id="device-id" />
+          <div class="form-row">
+            <div>
+              <label for="device-name">Device Name</label>
+              <input id="device-name" required placeholder="Pixel 5 #01" />
+            </div>
+            <div>
+              <label for="device-status">Status</label>
+              <select id="device-status">
+                <option value="online">Online</option>
+                <option value="offline">Offline</option>
+                <option value="error">Error</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="device-proxy">Assigned Proxy</label>
+              <select id="device-proxy">
+                <!-- proxies injected by JS -->
+              </select>
+            </div>
+            <div>
+              <label for="device-notes">Notes</label>
+              <input id="device-notes" placeholder="Location, usage, etc." />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+            <button type="button" class="btn btn-secondary" id="device-form-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Device</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PROXIES -->
+    <section id="proxies" class="section">
+      <div class="flex-between">
+        <div>
+          <h2>Proxies</h2>
+          <p class="muted">Configure and assign proxies to keep your farm safe and stable.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-add-proxy-open">+ Add Proxy</button>
+      </div>
+
+      <table>
+        <thead>
+        <tr>
+          <th>Name</th>
+          <th>Host:Port</th>
+          <th>Type</th>
+          <th>Assigned Devices</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="proxy-table-body">
+        <!-- JS -->
+        </tbody>
+      </table>
+
+      <div class="card" id="proxy-form-card" style="display:none;">
+        <h3 style="font-size:15px;margin-bottom:6px;">Add / Edit Proxy</h3>
+        <form id="proxy-form">
+          <input type="hidden" id="proxy-id" />
+          <div class="form-row">
+            <div>
+              <label for="proxy-name">Name</label>
+              <input id="proxy-name" required placeholder="US Proxy #1" />
+            </div>
+            <div>
+              <label for="proxy-type">Type</label>
+              <select id="proxy-type">
+                <option value="http">HTTP</option>
+                <option value="https">HTTPS</option>
+                <option value="socks5">SOCKS5</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="proxy-host">Host</label>
+              <input id="proxy-host" required placeholder="123.45.67.89" />
+            </div>
+            <div>
+              <label for="proxy-port">Port</label>
+              <input id="proxy-port" type="number" required placeholder="8080" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="proxy-username">Username (optional)</label>
+              <input id="proxy-username" placeholder="user" />
+            </div>
+            <div>
+              <label for="proxy-password">Password (optional)</label>
+              <input id="proxy-password" placeholder="password" type="password" />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+            <button type="button" class="btn btn-secondary" id="proxy-form-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Proxy</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- AUTOMATION -->
+    <section id="automation" class="section">
+      <div class="flex-between">
+        <div>
+          <h2>Onimator Automation</h2>
+          <p class="muted">Create and control your Onimator automation flows across devices.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-add-flow-open">+ New Flow</button>
+      </div>
+
+      <table>
+        <thead>
+        <tr>
+          <th>Flow</th>
+          <th>Target App</th>
+          <th>Devices</th>
+          <th>Schedule</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="flow-table-body">
+        <!-- JS -->
+        </tbody>
+      </table>
+
+      <div class="card" id="flow-form-card" style="display:none;">
+        <h3 style="font-size:15px;margin-bottom:6px;">Add / Edit Automation Flow</h3>
+        <form id="flow-form">
+          <input type="hidden" id="flow-id" />
+          <div class="form-row">
+            <div>
+              <label for="flow-name">Flow Name</label>
+              <input id="flow-name" required placeholder="Daily Rewards Farm" />
+            </div>
+            <div>
+              <label for="flow-app">Target App</label>
+              <input id="flow-app" required placeholder="com.example.app" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="flow-schedule">Schedule</label>
+              <input id="flow-schedule" required placeholder="Every 2 hours" />
+            </div>
+            <div>
+              <label for="flow-devices">Devices (IDs, comma separated)</label>
+              <input id="flow-devices" placeholder="1,2,3" />
+            </div>
+          </div>
+          <div>
+            <label for="flow-notes">Description</label>
+            <textarea id="flow-notes" placeholder="Short description of what this flow does."></textarea>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+            <button type="button" class="btn btn-secondary" id="flow-form-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Flow</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ACCOUNTS -->
+    <section id="accounts" class="section">
+      <div class="flex-between">
+        <div>
+          <h2>Accounts</h2>
+          <p class="muted">Manage multi-accounts across the phone farm and link them to devices.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-add-account-open">+ Add Account</button>
+      </div>
+
+      <table>
+        <thead>
+        <tr>
+          <th>Account ID</th>
+          <th>Platform</th>
+          <th>Device</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="account-table-body">
+        <!-- JS -->
+        </tbody>
+      </table>
+
+      <div class="card" id="account-form-card" style="display:none;">
+        <h3 style="font-size:15px;margin-bottom:6px;">Add / Edit Account</h3>
+        <form id="account-form">
+          <input type="hidden" id="account-id" />
+          <div class="form-row">
+            <div>
+              <label for="account-username">Account Username</label>
+              <input id="account-username" required placeholder="@username" />
+            </div>
+            <div>
+              <label for="account-platform">Platform</label>
+              <input id="account-platform" required placeholder="App / Service" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="account-device">Device ID</label>
+              <input id="account-device" placeholder="1" />
+            </div>
+            <div>
+              <label for="account-status">Status</label>
+              <select id="account-status">
+                <option value="active">Active</option>
+                <option value="paused">Paused</option>
+                <option value="banned">Banned</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="account-notes">Notes</label>
+            <textarea id="account-notes" placeholder="Any special notes for this account."></textarea>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+            <button type="button" class="btn btn-secondary" id="account-form-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Account</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- LOGS -->
+    <section id="logs" class="section">
+      <div class="flex-between">
+        <div>
+          <h2>Activity Logs</h2>
+          <p class="muted">Troubleshoot and monitor system stability with real-time logs.</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <select id="log-filter">
+            <option value="all">All</option>
+            <option value="info">Info</option>
+            <option value="warning">Warning</option>
+            <option value="error">Error</option>
+          </select>
+          <button class="btn btn-secondary" id="btn-clear-logs">Clear Logs</button>
+        </div>
+      </div>
+
+      <div class="logs" id="log-container">
+        <!-- JS -->
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="section">
+      <h2>Settings</h2>
+      <p class="muted">Basic control panel for farm-wide preferences.</p>
+
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:6px;">General</h3>
+        <div class="form-row">
+          <div>
+            <label for="setting-alerts">Email for alerts</label>
+            <input id="setting-alerts" placeholder="admin@example.com" />
+          </div>
+          <div>
+            <label for="setting-threshold">Error threshold before alert</label>
+            <input id="setting-threshold" type="number" placeholder="3" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="setting-refresh">Auto refresh (seconds)</label>
+            <input id="setting-refresh" type="number" placeholder="60" />
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:6px;">
+            <button class="btn btn-primary" id="btn-save-settings">Save Settings</button>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:6px;">
+          In a real deployment, these values would be stored in a backend. Here, they are kept in memory.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Android Phone Farm Management and Automation Specialist · Demo Web App UI
+  </footer>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+  // In-memory "database"
+  let devices = [
+    {
+      id: 1,
+      name: "Pixel 5 #01",
+      status: "online",
+      proxyId: 1,
+      notes: "Main testing device",
+      isRunning: true,
+      accounts: [1]
+    },
+    {
+      id: 2,
+      name: "Samsung A52 #02",
+      status: "offline",
+      proxyId: 2,
+      notes: "Located in rack B",
+      isRunning: false,
+      accounts: [2, 3]
+    },
+    {
+      id: 3,
+      name: "OnePlus 9 #03",
+      status: "error",
+      proxyId: null,
+      notes: "Check USB connection",
+      isRunning: false,
+      accounts: []
+    }
+  ];
+
+  let proxies = [
+    {
+      id: 1,
+      name: "US Proxy #1",
+      type: "http",
+      host: "123.45.67.89",
+      port: 8080,
+      username: "",
+      password: ""
+    },
+    {
+      id: 2,
+      name: "EU Proxy #1",
+      type: "socks5",
+      host: "98.76.54.32",
+      port: 1080,
+      username: "farm",
+      password: "secret"
+    }
+  ];
+
+  let flows = [
+    {
+      id: 1,
+      name: "Daily Rewards Farm",
+      app: "com.example.rewards",
+      schedule: "Every 2 hours",
+      deviceIds: [1, 2],
+      notes: "Collects daily bonuses.",
+      status: "running"
+    },
+    {
+      id: 2,
+      name: "App Install Campaign",
+      app: "com.example.app",
+      schedule: "Once per day",
+      deviceIds: [2],
+      notes: "",
+      status: "paused"
+    }
+  ];
+
+  let accounts = [
+    {
+      id: 1,
+      username: "@main_account",
+      platform: "Rewards App",
+      deviceId: 1,
+      status: "active",
+      notes: ""
+    },
+    {
+      id: 2,
+      username: "@alt_account_1",
+      platform: "Rewards App",
+      deviceId: 2,
+      status: "active",
+      notes: ""
+    },
+    {
+      id: 3,
+      username: "@alt_account_2",
+      platform: "Rewards App",
+      deviceId: 2,
+      status: "paused",
+      notes: "Cool down for a day."
+    }
+  ];
+
+  let logs = [
+    { type: "info", message: "System started and initial data loaded.", ts: new Date().toLocaleTimeString() },
+    { type: "info", message: "Flow 'Daily Rewards Farm' is running on devices 1, 2.", ts: new Date().toLocaleTimeString() },
+    { type: "warning", message: "Device 3 has reported an error. Check connection.", ts: new Date().toLocaleTimeString() }
+  ];
+
+  let settings = {
+    alertsEmail: "",
+    errorThreshold: 3,
+    autoRefreshSeconds: 60
+  };
+
+  // Helpers
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2500);
+  }
+
+  function addLog(type, message) {
+    logs.unshift({ type, message, ts: new Date().toLocaleTimeString() });
+    renderLogs();
+  }
+
+  function getProxyById(id) {
+    return proxies.find(p => p.id === id) || null;
+  }
+
+  function getDeviceById(id) {
+    return devices.find(d => d.id === id) || null;
+  }
+
+  function getAccountsForDevice(deviceId) {
+    return accounts.filter(a => a.deviceId === deviceId);
+  }
+
+  // Navigation
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const sectionId = btn.getAttribute("data-section");
+      document.querySelectorAll(".section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === sectionId);
+      });
+    });
+  });
+
+  // DASHBOARD RENDER
+  function renderDashboard() {
+    const totalDevices = devices.length;
+    const onlineDevices = devices.filter(d => d.status === "online").length;
+    const errorDevices = devices.filter(d => d.status === "error").length;
+    const runningAutomation = devices.filter(d => d.isRunning).length;
+    const proxyCount = proxies.length;
+    const flowCount = flows.length;
+    const activeAccountsCount = accounts.filter(a => a.status === "active").length;
+
+    document.getElementById("metric-total-devices").textContent = totalDevices;
+    document.getElementById("metric-online-devices").textContent = onlineDevices;
+    document.getElementById("metric-error-devices").textContent = errorDevices;
+    document.getElementById("metric-running-automation").textContent = runningAutomation;
+    document.getElementById("metric-proxies").textContent = proxyCount;
+    document.getElementById("metric-flows").textContent = flowCount;
+    document.getElementById("metric-accounts").textContent = activeAccountsCount;
+  }
+
+  // DEVICES RENDER
+  function populateDeviceProxySelect() {
+    const select = document.getElementById("device-proxy");
+    if (!select) return;
+    select.innerHTML = '<option value="">No proxy</option>';
+    proxies.forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = `${p.name} (${p.type})`;
+      select.appendChild(opt);
+    });
+  }
+
+  function renderDevices() {
+    const tbody = document.getElementById("device-table-body");
+    const statusFilter = document.getElementById("filter-device-status").value;
+    const search = document.getElementById("search-device").value.trim().toLowerCase();
+
+    tbody.innerHTML = "";
+    devices
+      .filter(d => {
+        if (statusFilter !== "all" && d.status !== statusFilter) return false;
+        if (!search) return true;
+        const combined = `${d.name} ${d.id}`.toLowerCase();
+        return combined.includes(search);
+      })
+      .forEach(device => {
+        const proxy = getProxyById(device.proxyId);
+        const deviceAccounts = getAccountsForDevice(device.id);
+        const tr = document.createElement("tr");
+
+        const imgSrc = "https://via.placeholder.com/80x80.png?text=Phone";
+
+        tr.innerHTML = `
+          <td>
+            <img class="device-image" src="${imgSrc}" alt="Device image" />
+            <strong>${device.name}</strong>
+            <span class="badge">ID: ${device.id}</span>
+          </td>
+          <td>
+            <span class="status-pill ${
+              device.status === "online" ? "status-online" :
+              device.status === "offline" ? "status-offline" :
+              "status-error"
+            }">
+              ${device.status.toUpperCase()}
+            </span>
+            ${device.isRunning
+              ? '<span class="tag running">Flow running</span>'
+              : '<span class="tag idle">Idle</span>'
+            }
+          </td>
+          <td>${proxy ? `${proxy.name}<br/><small>${proxy.host}:${proxy.port}</small>` : "<small>No proxy</small>"}</td>
+          <td>
+            ${flows
+              .filter(f => f.deviceIds.includes(device.id))
+              .map(f => `<span class="tag ${f.status === "running" ? "running" : "idle"}">${f.name}</span>`)
+              .join(" ") || "<small>No flows</small>"
+            }
+          </td>
+          <td>${deviceAccounts.length
+              ? deviceAccounts.map(a => `<span class="tag">${a.username}</span>`).join(" ")
+              : "<small>No accounts</small>"
+            }</td>
+          <td>
+            <button class="btn btn-primary" data-action="toggle-run" data-id="${device.id}">
+              ${device.isRunning ? "Stop" : "Start"}
+            </button>
+            <button class="btn btn-secondary" data-action="edit-device" data-id="${device.id}">Edit</button>
+            <button class="btn btn-ghost" data-action="reboot-device" data-id="${device.id}">Reboot</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+  }
+
+  // DEVICES events
+  document.getElementById("filter-device-status").addEventListener("change", () => {
+    renderDevices();
+  });
+
+  document.getElementById("search-device").addEventListener("input", () => {
+    renderDevices();
+  });
+
+  document.getElementById("btn-add-device-open").addEventListener("click", () => {
+    document.getElementById("device-id").value = "";
+    document.getElementById("device-name").value = "";
+    document.getElementById("device-status").value = "online";
+    document.getElementById("device-proxy").value = "";
+    document.getElementById("device-notes").value = "";
+    document.getElementById("device-form-card").style.display = "block";
+  });
+
+  document.getElementById("device-form-cancel").addEventListener("click", () => {
+    document.getElementById("device-form-card").style.display = "none";
+  });
+
+  document.getElementById("device-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const idField = document.getElementById("device-id");
+    const name = document.getElementById("device-name").value.trim();
+    const status = document.getElementById("device-status").value;
+    const proxyValue = document.getElementById("device-proxy").value;
+    const notes = document.getElementById("device-notes").value.trim();
+
+    const proxyId = proxyValue ? Number(proxyValue) : null;
+
+    if (!name) {
+      showToast("Device name is required.");
+      return;
+    }
+
+    if (idField.value) {
+      const id = Number(idField.value);
+      const d = getDeviceById(id);
+      if (d) {
+        d.name = name;
+        d.status = status;
+        d.proxyId = proxyId;
+        d.notes = notes;
+        addLog("info", `Device ${d.name} (ID ${d.id}) updated.`);
+      }
+    } else {
+      const newId = devices.length ? Math.max(...devices.map(d => d.id)) + 1 : 1;
+      devices.push({
+        id: newId,
+        name,
+        status,
+        proxyId,
+        notes,
+        isRunning: false,
+        accounts: []
+      });
+      addLog("info", `Device ${name} (ID ${newId}) added.`);
+    }
+
+    document.getElementById("device-form-card").style.display = "none";
+    renderDevices();
+    renderDashboard();
+    showToast("Device saved.");
+  });
+
+  document.getElementById("device-table-body").addEventListener("click", (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLElement)) return;
+    const id = target.getAttribute("data-id");
+    if (!id) return;
+    const deviceId = Number(id);
+    const device = getDeviceById(deviceId);
+    if (!device) return;
+
+    if (target.getAttribute("data-action") === "toggle-run") {
+      device.isRunning = !device.isRunning;
+      renderDevices();
+      renderDashboard();
+      addLog("info", `Device ${device.name} (ID ${device.id}) ${device.isRunning ? "started automation." : "stopped automation."}`);
+      showToast(device.isRunning ? "Automation started on device." : "Automation stopped on device.");
+    } else if (target.getAttribute("data-action") === "edit-device") {
+      document.getElementById("device-id").value = device.id;
+      document.getElementById("device-name").value = device.name;
+      document.getElementById("device-status").value = device.status;
+      document.getElementById("device-proxy").value = device.proxyId || "";
+      document.getElementById("device-notes").value = device.notes || "";
+      document.getElementById("device-form-card").style.display = "block";
+    } else if (target.getAttribute("data-action") === "reboot-device") {
+      addLog("warning", `Reboot command sent to device ${device.name} (ID ${device.id}).`);
+      showToast("Reboot command simulated.");
+    }
+  });
+
+  // PROXIES RENDER
+  function renderProxies() {
+    const tbody = document.getElementById("proxy-table-body");
+    tbody.innerHTML = "";
+    proxies.forEach(proxy => {
+      const assignedCount = devices.filter(d => d.proxyId === proxy.id).length;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${proxy.name}</td>
+        <td>${proxy.host}:${proxy.port}</td>
+        <td>${proxy.type.toUpperCase()}</td>
+        <td>${assignedCount ? `${assignedCount} device(s)` : "<small>None</small>"}</td>
+        <td>
+          <button class="btn btn-secondary" data-action="edit-proxy" data-id="${proxy.id}">Edit</button>
+          <button class="btn btn-danger" data-action="delete-proxy" data-id="${proxy.id}">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById("btn-add-proxy-open").addEventListener("click", () => {
+    document.getElementById("proxy-id").value = "";
+    document.getElementById("proxy-name").value = "";
+    document.getElementById("proxy-type").value = "http";
+    document.getElementById("proxy-host").value = "";
+    document.getElementById("proxy-port").value = "";
+    document.getElementById("proxy-username").value = "";
+    document.getElementById("proxy-password").value = "";
+    document.getElementById("proxy-form-card").style.display = "block";
+  });
+
+  document.getElementById("proxy-form-cancel").addEventListener("click", () => {
+    document.getElementById("proxy-form-card").style.display = "none";
+  });
+
+  document.getElementById("proxy-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const idField = document.getElementById("proxy-id");
+    const name = document.getElementById("proxy-name").value.trim();
+    const type = document.getElementById("proxy-type").value;
+    const host = document.getElementById("proxy-host").value.trim();
+    const port = Number(document.getElementById("proxy-port").value);
+    const username = document.getElementById("proxy-username").value.trim();
+    const password = document.getElementById("proxy-password").value.trim();
+
+    if (!name || !host || !port) {
+      showToast("Proxy name, host, and port are required.");
+      return;
+    }
+
+    if (idField.value) {
+      const id = Number(idField.value);
+      const p = proxies.find(pr => pr.id === id);
+      if (p) {
+        p.name = name;
+        p.type = type;
+        p.host = host;
+        p.port = port;
+        p.username = username;
+        p.password = password;
+        addLog("info", `Proxy ${p.name} (ID ${p.id}) updated.`);
+      }
+    } else {
+      const newId = proxies.length ? Math.max(...proxies.map(p => p.id)) + 1 : 1;
+      proxies.push({
+        id: newId,
+        name,
+        type,
+        host,
+        port,
+        username,
+        password
+      });
+      addLog("info", `Proxy ${name} (ID ${newId}) added.`);
+    }
+
+    document.getElementById("proxy-form-card").style.display = "none";
+    renderProxies();
+    populateDeviceProxySelect();
+    renderDevices();
+    showToast("Proxy saved.");
+  });
+
+  document.getElementById("proxy-table-body").addEventListener("click", (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLElement)) return;
+    const id = target.getAttribute("data-id");
+    if (!id) return;
+    const proxyId = Number(id);
+    const proxy = proxies.find(p => p.id === proxyId);
+    if (!proxy) return;
+
+    if (target.getAttribute("data-action") === "edit-proxy") {
+      document.getElementById("proxy-id").value = proxy.id;
+      document.getElementById("proxy-name").value = proxy.name;
+      document.getElementById("proxy-type").value = proxy.type;
+      document.getElementById("proxy-host").value = proxy.host;
+      document.getElementById("proxy-port").value = proxy.port;
+      document.getElementById("proxy-username").value = proxy.username;
+      document.getElementById("proxy-password").value = proxy.password;
+      document.getElementById("proxy-form-card").style.display = "block";
+    } else if (target.getAttribute("data-action") === "delete-proxy") {
+      const hasDevices = devices.some(d => d.proxyId === proxy.id);
+      if (hasDevices) {
+        showToast("Cannot delete proxy: assigned to device(s).");
+        addLog("error", `Attempted to delete proxy ${proxy.name} which is still in use.`);
+        return;
+      }
+      proxies = proxies.filter(p => p.id !== proxy.id);
+      addLog("warning", `Proxy ${proxy.name} (ID ${proxy.id}) deleted.`);
+      renderProxies();
+      populateDeviceProxySelect();
+      renderDevices();
+    }
+  });
+
+  // AUTOMATION RENDER
+  function renderFlows() {
+    const tbody = document.getElementById("flow-table-body");
+    tbody.innerHTML = "";
+    flows.forEach(flow => {
+      const tr = document.createElement("tr");
+      const deviceTags = flow.deviceIds.map(id => `<span class="tag">ID ${id}</span>`).join(" ");
+      tr.innerHTML = `
+        <td>${flow.name}</td>
+        <td>${flow.app}</td>
+        <td>${deviceTags || "<small>None</small>"}</td>
+        <td>${flow.schedule}</td>
+        <td>
+          <span class="status-pill ${
+            flow.status === "running" ? "status-online" : "status-offline"
+          }">${flow.status.toUpperCase()}</span>
+        </td>
+        <td>
+          <button class="btn btn-primary" data-action="toggle-flow" data-id="${flow.id}">
+            ${flow.status === "running" ? "Pause" : "Start"}
+          </button>
+          <button class="btn btn-secondary" data-action="edit-flow" data-id="${flow.id}">Edit</button>
+          <button class="btn btn-danger" data-action="delete-flow" data-id="${flow.id}">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById("btn-add-flow-open").addEventListener("click", () => {
+    document.getElementById("flow-id").value = "";
+    document.getElementById("flow-name").value = "";
+    document.getElementById("flow-app").value = "";
+    document.getElementById("flow-schedule").value = "";
+    document.getElementById("flow-devices").value = "";
+    document.getElementById("flow-notes").value = "";
+    document.getElementById("flow-form-card").style.display = "block";
+  });
+
+  document.getElementById("flow-form-cancel").addEventListener("click", () => {
+    document.getElementById("flow-form-card").style.display = "none";
+  });
+
+  document.getElementById("flow-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const idField = document.getElementById("flow-id");
+    const name = document.getElementById("flow-name").value.trim();
+    const app = document.getElementById("flow-app").value.trim();
+    const schedule = document.getElementById("flow-schedule").value.trim();
+    const devicesStr = document.getElementById("flow-devices").value.trim();
+    const notes = document.getElementById("flow-notes").value.trim();
+
+    if (!name || !app || !schedule) {
+      showToast("Flow name, app, and schedule are required.");
+      return;
+    }
+
+    const deviceIds = devicesStr
+      ? devicesStr.split(",").map(v => Number(v.trim())).filter(v => !isNaN(v))
+      : [];
+
+    if (idField.value) {
+      const id = Number(idField.value);
+      const f = flows.find(fl => fl.id === id);
+      if (f) {
+        f.name = name;
+        f.app = app;
+        f.schedule = schedule;
+        f.deviceIds = deviceIds;
+        f.notes = notes;
+        addLog("info", `Flow '${f.name}' (ID ${f.id}) updated.`);
+      }
+    } else {
+      const newId = flows.length ? Math.max(...flows.map(f => f.id)) + 1 : 1;
+      flows.push({
+        id: newId,
+        name,
+        app,
+        schedule,
+        deviceIds,
+        notes,
+        status: "paused"
+      });
+      addLog("info", `Flow '${name}' (ID ${newId}) created.`);
+    }
+
+    document.getElementById("flow-form-card").style.display = "none";
+    renderFlows();
+    renderDashboard();
+    showToast("Flow saved.");
+  });
+
+  document.getElementById("flow-table-body").addEventListener("click", (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLElement)) return;
+    const id = target.getAttribute("data-id");
+    if (!id) return;
+    const flowId = Number(id);
+    const flow = flows.find(f => f.id === flowId);
+    if (!flow) return;
+
+    const action = target.getAttribute("data-action");
+    if (action === "toggle-flow") {
+      flow.status = flow.status === "running" ? "paused" : "running";
+      renderFlows();
+      renderDashboard();
+      addLog("info", `Flow '${flow.name}' (ID ${flow.id}) is now ${flow.status}.`);
+      showToast(`Flow ${flow.status}.`);
+    } else if (action === "edit-flow") {
+      document.getElementById("flow-id").value = flow.id;
+      document.getElementById("flow-name").value = flow.name;
+      document.getElementById("flow-app").value = flow.app;
+      document.getElementById("flow-schedule").value = flow.schedule;
+      document.getElementById("flow-devices").value = flow.deviceIds.join(",");
+      document.getElementById("flow-notes").value = flow.notes || "";
+      document.getElementById("flow-form-card").style.display = "block";
+    } else if (action === "delete-flow") {
+      flows = flows.filter(f => f.id !== flow.id);
+      renderFlows();
+      renderDashboard();
+      addLog("warning", `Flow '${flow.name}' (ID ${flow.id}) deleted.`);
+      showToast("Flow deleted.");
+    }
+  });
+
+  // ACCOUNTS RENDER
+  function renderAccounts() {
+    const tbody = document.getElementById("account-table-body");
+    tbody.innerHTML = "";
+    accounts.forEach(account => {
+      const device = getDeviceById(account.deviceId);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${account.username}</td>
+        <td>${account.platform}</td>
+        <td>${device ? device.name + " (ID " + device.id + ")" : "<small>Not linked</small>"}</td>
+        <td>
+          <span class="status-pill ${
+            account.status === "active"
+              ? "status-online"
+              : account.status === "paused"
+              ? "status-offline"
+              : "status-error"
+          }">${account.status.toUpperCase()}</span>
+        </td>
+        <td>
+          <button class="btn btn-secondary" data-action="edit-account" data-id="${account.id}">Edit</button>
+          <button class="btn btn-danger" data-action="delete-account" data-id="${account.id}">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById("btn-add-account-open").addEventListener("click", () => {
+    document.getElementById("account-id").value = "";
+    document.getElementById("account-username").value = "";
+    document.getElementById("account-platform").value = "";
+    document.getElementById("account-device").value = "";
+    document.getElementById("account-status").value = "active";
+    document.getElementById("account-notes").value = "";
+    document.getElementById("account-form-card").style.display = "block";
+  });
+
+  document.getElementById("account-form-cancel").addEventListener("click", () => {
+    document.getElementById("account-form-card").style.display = "none";
+  });
+
+  document.getElementById("account-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const idField = document.getElementById("account-id");
+    const username = document.getElementById("account-username").value.trim();
+    const platform = document.getElementById("account-platform").value.trim();
+    const deviceStr = document.getElementById("account-device").value.trim();
+    const status = document.getElementById("account-status").value;
+    const notes = document.getElementById("account-notes").value.trim();
+
+    if (!username || !platform) {
+      showToast("Account username and platform are required.");
+      return;
+    }
+
+    const deviceId = deviceStr ? Number(deviceStr) : null;
+
+    if (deviceId && !getDeviceById(deviceId)) {
+      showToast("Device ID does not exist.");
+      return;
+    }
+
+    if (idField.value) {
+      const id = Number(idField.value);
+      const a = accounts.find(ac => ac.id === id);
+      if (a) {
+        a.username = username;
+        a.platform = platform;
+        a.deviceId = deviceId;
+        a.status = status;
+        a.notes = notes;
+        addLog("info", `Account ${username} (ID ${id}) updated.`);
+      }
+    } else {
+      const newId = accounts.length ? Math.max(...accounts.map(a => a.id)) + 1 : 1;
+      accounts.push({
+        id: newId,
+        username,
+        platform,
+        deviceId,
+        status,
+        notes
+      });
+      addLog("info", `Account ${username} (ID ${newId}) created.`);
+    }
+
+    document.getElementById("account-form-card").style.display = "none";
+    renderAccounts();
+    renderDevices();
+    renderDashboard();
+    showToast("Account saved.");
+  });
+
+  document.getElementById("account-table-body").addEventListener("click", (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLElement)) return;
+    const id = target.getAttribute("data-id");
+    if (!id) return;
+    const accountId = Number(id);
+    const account = accounts.find(a => a.id === accountId);
+    if (!account) return;
+
+    const action = target.getAttribute("data-action");
+    if (action === "edit-account") {
+      document.getElementById("account-id").value = account.id;
+      document.getElementById("account-username").value = account.username;
+      document.getElementById("account-platform").value = account.platform;
+      document.getElementById("account-device").value = account.deviceId || "";
+      document.getElementById("account-status").value = account.status;
+      document.getElementById("account-notes").value = account.notes || "";
+      document.getElementById("account-form-card").style.display = "block";
+    } else if (action === "delete-account") {
+      accounts = accounts.filter(a => a.id !== account.id);
+      renderAccounts();
+      renderDevices();
+      renderDashboard();
+      addLog("warning", `Account ${account.username} (ID ${account.id}) deleted.`);
+      showToast("Account deleted.");
+    }
+  });
+
+  // LOGS RENDER
+  function renderLogs() {
+    const container = document.getElementById("log-container");
+    const filter = document.getElementById("log-filter").value;
+    container.innerHTML = "";
+
+    logs
+      .filter(log => filter === "all" || log.type === filter)
+      .forEach(log => {
+        const div = document.createElement("div");
+        div.className = `log-entry ${log.type}`;
+        div.innerHTML = `<strong>[${log.ts}]</strong> ${log.message}`;
+        container.appendChild(div);
+      });
+
+    if (!container.innerHTML) {
+      container.innerHTML = '<small>No logs yet.</small>';
+    }
+  }
+
+  document.getElementById("log-filter").addEventListener("change", renderLogs);
+  document.getElementById("btn-clear-logs").addEventListener("click", () => {
+    logs = [];
+    renderLogs();
+    showToast("Logs cleared.");
+  });
+
+  // SETTINGS events
+  document.getElementById("btn-save-settings").addEventListener("click", () => {
+    const email = document.getElementById("setting-alerts").value.trim();
+    const threshold = Number(document.getElementById("setting-threshold").value || 3);
+    const refresh = Number(document.getElementById("setting-refresh").value || 60);
+
+    settings.alertsEmail = email;
+    settings.errorThreshold = threshold || 3;
+    settings.autoRefreshSeconds = refresh || 60;
+
+    addLog("info", "Settings updated in memory.");
+    showToast("Settings saved (demo only).");
+  });
+
+  // INITIAL RENDER AND SETUP
+  function init() {
+    populateDeviceProxySelect();
+    renderDevices();
+    renderProxies();
+    renderFlows();
+    renderAccounts();
+    renderLogs();
+    renderDashboard();
+  }
+
+  init();
+</script>
+</body>
+</html>
